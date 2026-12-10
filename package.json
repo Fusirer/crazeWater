@@ -1,0 +1,17 @@
+{
+  "name": "wx2ea-fake-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "loader.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "miniprogram-automator": "^0.13.0",
+    "protobufjs": "^8.8.1",
+    "ws": "^8.23.1"
+  }
+}
