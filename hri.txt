@@ -1,0 +1,151 @@
+System.register("chunks:///_virtual/HeroRecruitItem.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./ItemResView.ts", "./proto-bundle.js", "./index.js", "./BSEntry.ts", "./GlobalDefine.ts", "./ItemBase.ts", "./NetworkManager.ts", "./UIManager.ts", "./UIWindowType.ts", "./StringUtil.ts", "./RedDotSystem.ts", "./GameConstants.ts", "./GameManager.ts", "./PowerManager.ts", "./ProtocolCodec.js"], (function(e) {
+  var t, i, r, n, s, _, c, o, a, u, h, l, m, R, f, d, T, E, I, g;
+  return {
+    setters: [function(e) {
+      t = e.inheritsLoose
+    }, function(e) {
+      i = e.cclegacy, r = e.Color, n = e.Prefab, s = e.sp
+    }, function(e) {
+      _ = e.ItemResView
+    }, function(e) {
+      c = e.protocol
+    }, null, function(e) {
+      o = e.BSEntry
+    }, function(e) {
+      a = e.ERedDotType, u = e.GlobalEventType
+    }, function(e) {
+      h = e.ItemBase
+    }, function(e) {
+      l = e.NetworkManager
+    }, function(e) {
+      m = e.UIManager
+    }, function(e) {
+      R = e.UIWindowType
+    }, function(e) {
+      f = e.StringUtil
+    }, function(e) {
+      d = e.redDotSystem
+    }, function(e) {
+      T = e.GameConstants
+    }, function(e) {
+      E = e.GameManager
+    }, function(e) {
+      I = e.PowerManager
+    }, function(e) {
+      g = e.newMsg
+    }],
+    execute: function() {
+      i._RF.push({}, "093dfhTBsxJALirL3ww3aPv", "HeroRecruitItem", void 0);
+      var C = c.RecruitWay;
+      e("HeroRecruitItem", function(e) {
+        function i() {
+          for (var t, i = arguments.length, r = new Array(i), n = 0; n < i; n++) r[n] = arguments[n];
+          return (t = e.call.apply(e, [this].concat(r)) || this)._icon_anim = void 0, t._lbl_times2Red = void 0, t._lbl_time2Free = void 0, t._btn_recruit_single = void 0, t._btn_recruit_batch = void 0, t._btn_recruit_free = void 0, t._mc_freeRedDot = void 0, t._batchRedDot = void 0, t._ctl_free = void 0, t._recruitData = void 0, t._refreshTime2FreeTimer = null, t._recruitView = null, t._recruitHeroSpine = null, t
+        }
+        t(i, e);
+        var c = i.prototype;
+        return c.setRecruitView = function(e) {
+          this._recruitView = e
+        }, c.initData = function() {
+          this._recruitData = o.model.recruit.heroRecruit
+        }, c.init = function() {
+          this._icon_anim = this.getChild("icon_anim"), this._lbl_times2Red = this.getChild("lbl_times2Red"), this._lbl_time2Free = this.getChild("lbl_time2Free"), this._btn_recruit_single = this.getChild("mc_btn_recruit_1"), this._btn_recruit_batch = this.getChild("mc_btn_recruit_10"), this._batchRedDot = this._btn_recruit_batch.getChild("mc_redDot"), this._batchRedDot.setData(0, a.Flag), this._btn_recruit_free = this.getChild("mc_btn_recruit_free"), this._mc_freeRedDot = this._btn_recruit_free.getChild("mc_redDot"), this._mc_freeRedDot.setData(0, a.Flag), this._ctl_free = this.getController("c1")
+        }, c.unInit = function() {
+          e.prototype.unInit.call(this), this._stopTime2FreeTimer()
+        }, c.bind = function() {
+          this._btn_recruit_single.onClick(this._onBtnSingleRecruit, this), this._btn_recruit_batch.onClick(this._onBtnBatchRecruit, this), this._btn_recruit_free.onClick(this._onBtnSingleRecruit, this), o.event.addEvent(u.ON_UPDATE_USER_ITEM, this._onEventUpdateItem, this), o.event.addEvent(u.ON_RECRUIT_RECALL, this._onEventRecruitRecall, this)
+        }, c.unBind = function() {
+          this._btn_recruit_single.offClick(this._onBtnSingleRecruit, this), this._btn_recruit_batch.offClick(this._onBtnBatchRecruit, this), this._btn_recruit_free.offClick(this._onBtnSingleRecruit, this), o.event.removeEvent(u.ON_UPDATE_USER_ITEM, this._onEventUpdateItem, this), o.event.removeEvent(u.ON_RECRUIT_RECALL, this._onEventRecruitRecall, this), this._stopTime2FreeTimer()
+        }, c.refreshItem = function() {
+          this._lbl_times2Red.text = f.formatString(transTS("game_ui_recruit_item_HeroRecruitItem_auto_1"), this._recruitData.nextLuck), this._mc_freeRedDot.setData(o.model.recruit.isHeroFreeRecruit() ? 1 : 0), this._refreshBatchRedDot(), this._refreshRecruitCost(), this._refreshTime2Free()
+        }, c._refreshBatchRedDot = function() {
+          var e = o.model.allItems.getItemNum(T.RECRUIT_ITEM) >= 10;
+          this._batchRedDot.setData(e ? 1 : 0)
+        }, c._onEventUpdateItem = function() {
+          for (var e = arguments.length, t = new Array(e), i = 0; i < e; i++) t[i] = arguments[i];
+          var r = t[0];
+          r == T.RECRUIT_ITEM && (this._refreshBatchRedDot(), this._refreshRecruitCost())
+        }, c._onEventRecruitRecall = function() {
+          this._recruitData = o.model.recruit.heroRecruit, this.refreshItem()
+        }, c._refreshTime2Free = function() {
+          var e = this._seconds2Free();
+          e <= 0 ? (this._ctl_free.selectedIndex = 1, this._stopTime2FreeTimer()) : (this._ctl_free.selectedIndex = 0, this._lbl_time2Free.text = f.formatString(transTS("game_ui_recruit_item_HeroRecruitItem_auto_2"), f.formatLeftSeconds(e)), null == this._refreshTime2FreeTimer && (this._refreshTime2FreeTimer = o.timer.register(500, this._refreshTime2Free.bind(this), !1)))
+        }, c._stopTime2FreeTimer = function() {
+          this._refreshTime2FreeTimer && (o.timer.unRegister(this._refreshTime2FreeTimer), this._refreshTime2FreeTimer = null)
+        }, c._seconds2Free = function() {
+          return 0 == this._recruitData.freeEndTimeSeconds ? 0 : this._recruitData.freeEndTimeSeconds - Math.floor(o.timer.getServerTime())
+        }, c._refreshRecruitCost = function() {
+          var e = o.model.allItems.getItemNum(T.RECRUIT_ITEM);
+          this._refreshRecruitBtn(this._btn_recruit_single, 1, e), this._refreshRecruitBtn(this._btn_recruit_batch, e >= 50 ? 50 : 10, e)
+        }, c._refreshRecruitBtn = function(e, t, i) {
+          var n = i >= t ? "#ffffff" : "#df000f";
+          e.getChild("lbl_num").color = new r(n), _.fixedItemView(e, T.RECRUIT_ITEM, "" + t), e.getChild("title").text = f.formatString(transTS("game_ui_recruit_item_HeroRecruitItem_auto_3"), t)
+        }, c._onBtnSingleRecruit = function() {
+          var e = this._seconds2Free();
+          this._recruit(e <= 0 ? C.RECRUIT_FREE : C.RECRUIT_SINGLE)
+        }, c._onBtnBatchRecruit = function() {
+          var e = o.model.allItems.getItemNum(T.RECRUIT_ITEM) >= 50 ? C.RECRUIT_BATCH_50 : C.RECRUIT_BATCH_10;
+          this._recruit(e)
+        }, c._recruit = function(e) {
+          var t = this,
+            i = o.model.allItems.getItemNum(T.RECRUIT_ITEM),
+            r = 1;
+          switch (e) {
+            case C.RECRUIT_FREE:
+              r = 0;
+              break;
+            case C.RECRUIT_SINGLE:
+              r = 1;
+              break;
+            case C.RECRUIT_BATCH_10:
+              r = 10;
+              break;
+            case C.RECRUIT_BATCH_50:
+              r = 50;
+              break;
+            case C.RECRUIT_ADV:
+              r = 0
+          }
+          if (r > i) m.instance.show(R.ACCESS_POP, T.RECRUIT_ITEM);
+          else {
+            I.inst.startDelayShowFlag();
+            var n = g("RecruitStartRequest", {
+              way: e
+            });
+            l.instance.sendMessage(n, (function(i) {
+              if (!t.isDisposed) {
+                o.model.recruit.updateHeroRecruit(i.recruitData), t._recruitData = i.recruitData, t.refreshItem(), e == C.RECRUIT_FREE && (t._mc_freeRedDot.setData(0), d.updateRedDot("Game_Hero"), d.updateRedDot("Hero_Recruit"));
+                try {
+                  m.instance.show(R.HERO_RECRUIT_POP, e, i.reward)
+                } catch (e) {
+                  console.error(e)
+                }
+              }
+            }))
+          }
+        }, c.recruitAdv = function() {
+          this._recruit(C.RECRUIT_ADV)
+        }, c.playSpineAnim = function(e) {
+          var t = this;
+          E.instance.setTouchEnabled(!1), this._recruitHeroSpine.clearTracks();
+          var i = this._recruitHeroSpine.setAnimation(0, "sp", !1),
+            r = this._recruitHeroSpine.timeScale;
+          this._recruitView.addDelayTime(i.animationEnd / r * 1e3, (function() {
+            t._recruitHeroSpine.setAnimation(0, "idle", !0)
+          })), this._recruitView.addDelayTime(i.animationEnd / r * 1e3 - 1e3, (function() {
+            E.instance.setTouchEnabled(!0), null == e || e()
+          }))
+        }, c.loadHeroRecruitSpine = function() {
+          var e = this;
+          this._recruitHeroSpine || o.res.load("ui_recruit/heroRecruit", n, (function(t, i) {
+            if (!e.isDisposed) {
+              var r = o.res.instantiate(i);
+              e._icon_anim.node.addChild(r), e._recruitHeroSpine = r.getComponent(s.Skeleton)
+            }
+          }))
+        }, i
+      }(h)).URL = "ui://v896v18eq5nk57", i._RF.pop()
+    }
+  }
+}));
+

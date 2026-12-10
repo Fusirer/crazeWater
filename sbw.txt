@@ -1,0 +1,115 @@
+System.register("chunks:///_virtual/StageBattleWinPop.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./UIBase.ts", "./BattleManager.ts", "./GlobalDefine.ts", "./BSEntry.ts", "./StorageManager.ts", "./StringUtil.ts", "./NetworkManager.ts", "./index.js", "./UIManager.ts", "./UIWindowType.ts", "./RewardUtil.ts", "./StageUtil.ts", "./SDKManager.ts", "./ProtocolCodec.js"], (function(t) {
+  var e, i, n, s, a, _, o, l, h, r, c, u, f, g;
+  return {
+    setters: [function(t) {
+      e = t.inheritsLoose
+    }, function(t) {
+      i = t.cclegacy
+    }, function(t) {
+      n = t.UIBase
+    }, function(t) {
+      s = t.BattleManager
+    }, function(t) {
+      a = t.EBattleType
+    }, function(t) {
+      _ = t.BSEntry
+    }, function(t) {
+      o = t.StorageForeverKey
+    }, function(t) {
+      l = t.StringUtil
+    }, function(t) {
+      h = t.NetworkManager
+    }, null, function(t) {
+      r = t.UIManager
+    }, function(t) {
+      c = t.UIWindowType
+    }, function(t) {
+      u = t.RewardUtil
+    }, function(t) {
+      f = t.StageUtil
+    }, null, function(t) {
+      g = t.newMsg
+    }],
+    execute: function() {
+      i._RF.push({}, "d762d0mvwdD9K+ojk5/IDF9", "StageBattleWinPop", void 0), t("StageBattleWinPop", function(t) {
+        function i() {
+          for (var e, i = arguments.length, n = new Array(i), s = 0; s < i; s++) n[s] = arguments[s];
+          return (e = t.call.apply(t, [this].concat(n)) || this)._slst_reward = void 0, e._btn_ok = void 0, e._btn_nextLevel = void 0, e._btn_back = void 0, e._c_state = void 0, e._btn_play_back = void 0, e._btn_stat = void 0, e._btn_auto = void 0, e._autoTimer = null, e._leftSeconds = 5, e._mc_spine = void 0, e._stageData = void 0, e._is_next_battle = !1, e
+        }
+        e(i, t);
+        var n = i.prototype;
+        return n.init = function() {
+          this._slst_reward = this.getChild("slst_reward"), this._btn_ok = this.getChild("btn_ok"), this._btn_nextLevel = this.getChild("btn_nextLevel"), this._btn_nextLevel.text = transTS("game_ui_battle_pop_StageBattleWinPop_auto_1"), this._btn_back = this.getChild("btn_back"), this._c_state = this.getController("c1"), this._mc_spine = this.getChild("mc_spine"), this._btn_stat = this.getChild("btn_stat"), this._btn_play_back = this.getChild("btn_play_back"), this._btn_auto = this.getChild("btn_auto")
+        }, n.unInit = function() {
+          this._stopAutoTimer()
+        }, n.bind = function() {
+          this._btn_ok.onClick(this._onBtnBack, this), this._btn_nextLevel.onClick(this._onBtnNextLevel, this), this._btn_back.onClick(this._onBtnBack, this), this._btn_play_back.onClick(this._onBtnPlayBack, this), this._btn_stat.onClick(this._onBtnStat, this), this._btn_auto.onClick(this._onBtnAuto, this)
+        }, n.unBind = function() {
+          this._btn_ok.offClick(this._onBtnBack, this), this._btn_nextLevel.offClick(this._onBtnNextLevel, this), this._btn_back.offClick(this._onBtnBack, this), this._slst_reward.itemRenderer = null, this._btn_play_back.offClick(this._onBtnPlayBack, this), this._btn_stat.offClick(this._onBtnStat, this), this._btn_auto.offClick(this._onBtnAuto, this)
+        }, n.open = function() {
+          _.audio.playEffect("audio_effect_battle/battle_win"), this._stageData = this._args[0], this._showBestHero(), this._slst_reward.numItems = 0;
+          var t = u.buildDispRwdPack(this._stageData.reward);
+          t.length > 0 && (this._slst_reward.itemRenderer = function(e, i) {
+            i.setData(t[e])
+          }, this._slst_reward.numItems = t.length);
+          var e = this._stageData.initialData.mainlineStage + 1;
+          this._c_state.selectedIndex = _.model.playerInfo.level >= f.stageOpenLevel(e) ? 0 : 1, this._refreshAutoBtn(), this._maskPanel.offClick(this._closeSelf, this), r.instance.isOpenedWindow(c.CHAT_VIEW) && r.instance.show(c.CHAT_VIEW)
+        }, n.isStageWin = function(t) {
+          var e = this._args[0];
+          return !(e.initialData.mainlineStage != t || !e.stats.isLeftWin)
+        }, n.stopAutoFight = function() {
+          this._closeAuto()
+        }, n._showBestHero = function() {
+          var t = s.instance.getAttackerBestHeroId(a.MainLine),
+            e = t[0],
+            i = t[1];
+          this._mc_spine.setData(e, 1, this._onBtnStat.bind(this), !1, i)
+        }, n._refreshAutoBtn = function() {
+          var t = _.storage.getPrivateNumber(o.AUTO_STATE_BATTLE, 0);
+          this._btn_auto.selected = 1 == t, this._leftSeconds = 5, this._btn_nextLevel.text = transTS("game_ui_battle_pop_StageBattleWinPop_auto_1");
+          var e = this._stageData.stats.isLeftWin;
+          t && e && this._startAutoTimer()
+        }, n._startAutoTimer = function() {
+          null == this._autoTimer && (this._autoTimer = _.timer.register(1e3, this._startAutoTimer.bind(this), !1)), this._leftSeconds <= 0 ? (this._resetAutoTimer(), this._exitPop(!0)) : this._btn_nextLevel.text = l.formatString(transTS("game_ui_battle_pop_StageBattleWinPop_auto_2"), this._leftSeconds), this._leftSeconds--
+        }, n._resetAutoTimer = function() {
+          this._stopAutoTimer(), this._btn_nextLevel.text = transTS("game_ui_battle_pop_StageBattleWinPop_auto_1"), this._leftSeconds = 5
+        }, n._stopAutoTimer = function() {
+          null != this._autoTimer && (_.timer.unRegister(this._autoTimer), this._autoTimer = null)
+        }, n._onBtnBack = function() {
+          this._exitPop(!1)
+        }, n._onBtnNextLevel = function() {
+          this._stopAutoTimer(), this._exitPop(!0)
+        }, n._exitPop = function(t) {
+          var e = this;
+          if (void 0 === t && (t = !1), t) {
+            this._is_next_battle = !0;
+            var i = s.instance.getBattleInc(a.MainLine),
+              n = _.model.getMainlineStage(),
+              o = g("ChallengeStageRequest", {
+                stage: n
+              });
+            h.instance.sendMessage(o, (function(t) {
+              t.stats && t.stats.isLeftWin && _.model.setMainlineStage(n + 1);
+              var s = t.initialData;
+              i.level = n, i.setServerData(t), i.enterBattle(s, (function() {
+                r.instance.show(c.PVE_BATTLE_VIEW, a.MainLine)
+              })), e._closeUI()
+            }))
+          } else this._closeUI(), s.instance.exitBattle(a.MainLine, !1)
+        }, n._onBtnPlayBack = function() {
+          this._is_next_battle || (this._closeAuto(), this._closeUI(), s.instance.replay(a.MainLine))
+        }, n._onBtnStat = function() {
+          this._is_next_battle || (this._closeAuto(), s.instance.showBattleStat(a.MainLine, this))
+        }, n._closeAuto = function() {
+          this._resetAutoTimer(), this._btn_auto.selected = !1, _.storage.setPrivateCookie(o.AUTO_STATE_BATTLE, 0)
+        }, n._onBtnAuto = function() {
+          var t = this._btn_auto.selected;
+          _.storage.setPrivateCookie(o.AUTO_STATE_BATTLE, t ? 1 : 0), t ? this._startAutoTimer() : this._resetAutoTimer()
+        }, n._closeUI = function() {
+          r.instance.close(c.ITEM_TIPS), r.instance.close(c.EQUIP_BADGE_TIPS), _.model.mainTask.showMainTaskPop(!0), this._closeSelf()
+        }, i
+      }(n)).URL = "ui://8zk3ula6iqfxi4z", i._RF.pop()
+    }
+  }
+}));
+

@@ -1,0 +1,143 @@
+System.register("chunks:///_virtual/ItemVO.ts", ["cc", "./proto-bundle.js", "./ConfigManager.ts", "./GameUtils.ts", "./HeroUtil.ts", "./EquipUtil.ts", "./AntiqueUtil.ts", "./ItemUtil.ts", "./PetUtil.ts", "./BadgeUtil.ts", "./GameConstants.ts"], (function(e) {
+  var i, t, n, a, o, u, r, c, d, s, l;
+  return {
+    setters: [function(e) {
+      i = e.cclegacy
+    }, function(e) {
+      t = e.protocol
+    }, function(e) {
+      n = e.ConfigManager
+    }, function(e) {
+      a = e.GameUtils
+    }, function(e) {
+      o = e.HeroUtil
+    }, function(e) {
+      u = e.EquipUtil
+    }, function(e) {
+      r = e.AntiqueUtil
+    }, function(e) {
+      c = e.ItemUtil
+    }, function(e) {
+      d = e.PetUtil
+    }, function(e) {
+      s = e.BadgeUtil
+    }, function(e) {
+      l = e.GameConstants
+    }],
+    execute: function() {
+      i._RF.push({}, "f4d6bmDZ8NCYZT6ETgYIpxI", "ItemVO", void 0);
+      e("ItemShowType", function(e) {
+        return e[e.Common = 1] = "Common", e[e.NeedCount = 2] = "NeedCount", e[e.UseCount = 3] = "UseCount", e
+      }({}));
+      var y = e("EItemType", function(e) {
+          return e[e.Item = 0] = "Item", e[e.Resource = 1] = "Resource", e[e.Hero = 2] = "Hero", e[e.Equip = 3] = "Equip", e[e.Antique = 4] = "Antique", e[e.Pet = 5] = "Pet", e[e.Badge = 6] = "Badge", e[e.Skin = 7] = "Skin", e[e.Chip = 8] = "Chip", e[e.Ticket = 9] = "Ticket", e[e.Supply = 10] = "Supply", e
+        }({})),
+        g = function() {
+          this.level = 1, this.star = 0, this.showInTeam = !1, this.showLevel = !1, this.uid = 0, this.exStar = 0, this.skin = 0
+        },
+        p = e("ExtendBadge", (function(e, i, t, n) {
+          void 0 === t && (t = 0), void 0 === n && (n = null), this.level = 1, this.star = 0, this.uid = 0, this.attr = null, this.level = e, this.star = i, this.uid = t, this.attr = n
+        }));
+      e("ItemVO", function() {
+        function e() {
+          this.type = void 0, this.showType = void 0, this.id = void 0, this.uid = 0, this.name = "", this.desc = "", this.cfg = void 0, this.icon_bg = void 0, this.icon = void 0, this.num = 0, this.quality = void 0, this.qualityIndex = void 0, this.res_icon = void 0, this.itemType = void 0, this.extendHero = void 0, this.extendBadge = void 0, this.extendSup = void 0, this.itemSortId = 0, this.multiple = 0, this.star = 0, this.rating = 0, this.isLimitTime = !1, this.season = 0
+        }
+        return e.createGuildPack = function(i, t) {
+          var n = c.guildPackCfg(i);
+          if (n) {
+            var a = new e;
+            return a.id = i, a.num = t, a.name = n.show_name, a.icon = n.pic, a.desc = n.desc, a.cfg = n, a.icon_bg = "bg_icon_" + n.quality_index, a.quality = n.quality, a.itemType = "", a
+          }
+          return null
+        }, e.createEquipVO = function(i, t, n, a) {
+          void 0 === t && (t = 0), void 0 === n && (n = 0), void 0 === a && (a = 0);
+          var o = u.equipBaseCfg(i),
+            r = new e;
+          return r.id = i, r.num = 1, r.name = o.name, r.icon = o.icon, r.cfg = o, r.icon_bg = "bg_icon_" + o.qualityIndex, r.quality = o.quality, r.itemType = "", r.type = y.Equip, r.star = t, r.rating = n, r.uid = a, r
+        }, e.createPetVO = function(i, t) {
+          void 0 === t && (t = 1);
+          var n = d.breedCfg(i),
+            a = d.speciesCfg(n.spId),
+            o = new e;
+          return o.id = i, o.num = t, o.name = a.name, o.icon = a.icon, o.icon_bg = "character_bg_" + n.quality.toLowerCase(), o.quality = n.quality, o.itemType = "", o.type = y.Pet, o
+        }, e.create = function(i, t) {
+          var o = this.createGuildPack(i, t);
+          if (null != o) return o;
+          (o = new e).id = i, o.num = t;
+          var u = a.itemCfg(i);
+          if (u) o.name = c.showName(u), o.icon = a.globalIcon(i), o.desc = c.itemFormatDesc(u), o.cfg = u, o.icon_bg = "bg_icon_" + u.quality_index, o.quality = u.quality, o.qualityIndex = u.quality_index, o.itemType = u.type, o.itemSortId = u.sortId, u.type == l.ITEM_TYPE_HERO_SKIN ? o.type = y.Skin : u.type == l.ITEM_BIG_CHIP || u.type == l.ITEM_SMALL_CHIP ? o.type = y.Chip : o.type = y.Item, l.ITEM_TYPE_LIMIT_TIME.has(u.type) && (o.isLimitTime = !0);
+          else {
+            var r = n.instance.get("ResourceCfg", "id", i);
+            r ? (o.cfg = r, o.name = r.show_name, o.icon_bg = "bg_icon_" + r.quality_index, o.icon = r.pic, o.res_icon = r.res_id, o.quality = r.quality, o.qualityIndex = r.quality_index, o.itemType = "", o.desc = r.desc) : (console.warn("[ItemVO] 道具/资源配置缺失: " + i), o.quality = "white", o.qualityIndex = 1, o.icon_bg = "bg_icon_1", o.icon = "", o.itemType = "", o.name = i, o.desc = ""), o.type = y.Resource
+          }
+          return o
+        }, e.createCritical = function(e, i, t) {
+          void 0 === t && (t = 0);
+          var n = this.create(e, i);
+          return t >= 2 && (n.multiple = t), n
+        }, e.createHero = function(i, t, n, u, r, c, d, s) {
+          void 0 === t && (t = 1), void 0 === n && (n = 1), void 0 === u && (u = 1), void 0 === r && (r = 0), void 0 === c && (c = !1), void 0 === d && (d = !0), void 0 === s && (s = 0);
+          var l = new e;
+          l.id = i, l.num = t, l.type = y.Hero;
+          var p = o.heroCfg(i),
+            m = o.heroViewCfg(i);
+          if (p && m) {
+            l.cfg = p, l.icon = "hero_head_" + m.resId, l.res_icon = m.resId, a.isGlobalVersion() && a.isHaiWaiSensitiveHero(i) && (l.icon += "_hw", l.res_icon += "_hw");
+            var v = p.quality;
+            l.icon_bg = "character_bg_" + v.toLowerCase(), l.quality = p.quality, l.qualityIndex = a.getQualityIndex(l.quality), l.extendHero = new g, l.extendHero.level = n, l.extendHero.star = u, l.extendHero.skin = r, l.extendHero.showInTeam = c, l.extendHero.showLevel = d, l.extendHero.exStar = s
+          } else console.warn("[ItemVO] 英雄配置缺失:" + i);
+          return l
+        }, e.createAntique = function(i) {
+          var t = new e;
+          t.id = i, t.num = 1, t.type = y.Antique;
+          var n = r.antiqueCfg(i);
+          return n && (t.icon = "" + n.resId, t.name = n.showName, t.icon_bg = "bg_icon_" + (n.colorIndex + 2), t.quality = n.color, t.qualityIndex = a.getQualityIndex(t.quality)), t
+        }, e.createBadge = function(i, t, n, o, u, r) {
+          void 0 === t && (t = 1), void 0 === n && (n = 0), void 0 === o && (o = 0), void 0 === u && (u = null), void 0 === r && (r = 0);
+          var c = new e;
+          c.id = i, c.num = 1, c.type = y.Badge, c.rating = r;
+          var d = s.badgeCfg(i);
+          return d && (c.icon = d.icon, c.name = d.name, c.icon_bg = "bg_icon_" + (d.qualityIndex + 2), c.quality = d.quality, c.qualityIndex = a.getQualityIndex(c.quality), c.extendBadge = new p(t, n, o, u)), c
+        }, e.createBadgeByData = function(i) {
+          var t = new e;
+          t.id = i.badgeId, t.num = 1, t.type = y.Badge;
+          var n = s.badgeCfg(i.badgeId);
+          return t.rating = i.attr ? i.attr.rating : 0, n && (t.icon = n.icon, t.name = n.name, t.icon_bg = "bg_icon_" + (n.qualityIndex + 2), t.quality = n.quality, t.qualityIndex = a.getQualityIndex(t.quality), t.extendBadge = new p(i.level, i.star, i.uid, i.attr)), t
+        }, e.createHeroByDispHero = function(e, i) {
+          void 0 === i && (i = !1);
+          var t = e.exclusive ? e.exclusive.star : 0;
+          return this.createHero(e.heroId, 1, e.level, e.star, e.skinId, i, !1, t)
+        }, e.createSimpleHero = function(i) {
+          return e.createHero(i, 1, 1, 1, 0, !1, !1)
+        }, e.createTickets = function(i, t) {
+          void 0 === t && (t = 0);
+          var n = new e;
+          n.id = i, n.num = 1, n.uid = t, n.type = y.Ticket;
+          var a = c.itemTicketCfgById(i);
+          return a && (n.cfg = a, n.icon = a.icon, n.name = a.name, n.icon_bg = "bg_icon_5", n.quality = "ORANGE", n.qualityIndex = 5, n.itemType = "", n.desc = a.desc), n
+        }, e.createSupply = function(i) {
+          var t = e.supplyOf(i.supId, i.shapeId);
+          return t.extendSup = i, t
+        }, e.supplyOf = function(i, a, o, u, r) {
+          void 0 === o && (o = null), void 0 === u && (u = null), void 0 === r && (r = null);
+          var c = new e;
+          c.id = i, c.num = 1, c.type = y.Supply;
+          var d = n.instance.get("HeroSupplyCfg", "id", i);
+          if (d && (c.quality = d.quality, c.qualityIndex = d.qualityIndex, c.icon_bg = "bg_icon_" + d.qualityIndex, c.star = d.star), a > 0) {
+            var s = n.instance.get("HeroSupplyShapeCfg", "shapeId", a);
+            c.name = s.name, c.icon = s.itemIcon
+          }
+          return u && (c.name = u), r && (c.icon = r), c.extendSup = new t.DispSupply({
+            uid: 0,
+            supId: i,
+            shapeId: a,
+            attr: o,
+            lock: !1
+          }), c
+        }, e
+      }());
+      i._RF.pop()
+    }
+  }
+}));
+

@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/lz4.mjs_cjs=&original=.js",["./lz4.js","./cjs-loader.mjs"],function(e,t){var r,n;return{setters:[function(t){r=t.__cjsMetaURL;var n={};n.__cjsMetaURL=t.__cjsMetaURL,n.default=t.default,e(n)},function(e){n=e.default}],execute:function(){r||n.throwInvalidWrapper("./lz4.js",t.meta.url),n.require(r)}}}),

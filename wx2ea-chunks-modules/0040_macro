@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/macro",[],function(e){return{execute:function(){e("IS_OFFLINE",!1),e("OPEN_GAME_SDK",!0),e("IS_BAN_SHU",!1),e("ENABLE_PC",!1),e("IS_TI_SHEN",!1),e("IS_IOS_NATIVE",!1),e("IS_YONG_CE",!1),e("IS_GLOBAL",!1),e("IS_HARMONY",!1),e("IS_SUPER_LOGIN",!1)}}}),

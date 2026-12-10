@@ -1,0 +1,35 @@
+System.register("chunks:///_virtual/BaseFormationView.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./FormationBase.ts", "./BSEntry.ts"], (function(t) {
+  var o, i, n, a;
+  return {
+    setters: [function(t) {
+      o = t.inheritsLoose
+    }, function(t) {
+      i = t.cclegacy
+    }, function(t) {
+      n = t.FormationBase
+    }, function(t) {
+      a = t.BSEntry
+    }],
+    execute: function() {
+      i._RF.push({}, "e20bbp/VvVI46g5DaIy4dB2", "BaseFormationView", void 0), t("BaseFormationView", function(t) {
+        function i() {
+          return t.apply(this, arguments) || this
+        }
+        o(i, t);
+        var n = i.prototype;
+        return n.init = function() {
+          t.prototype.init.call(this)
+        }, n.unInit = function() {
+          t.prototype.unInit.call(this)
+        }, n.bind = function() {
+          t.prototype.bind.call(this)
+        }, n.unBind = function() {
+          t.prototype.unBind.call(this)
+        }, n.open = function() {
+          this._formationModule = this._args[0], this._formationData = this._args[1], this._autoSaveOnSwitchFormType = !0, this._formationData || (this._formationData = a.model.allFormations.formation()), this._curSelectFormationTypeId = this._formationData.presetId, t.prototype.open.call(this)
+        }, i
+      }(n)).URL = "ui://7ft8wntlby6kad", i._RF.pop()
+    }
+  }
+}));
+

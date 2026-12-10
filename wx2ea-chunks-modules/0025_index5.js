@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/index5.js",["./cjs-loader.mjs"],function(e,t){var r;return{setters:[function(e){r=e.default}],execute:function(){var n=e("__cjsMetaURL",t.meta.url);r.define(n,function(e,t,r,n,o){r.exports=function(e){try{if("function"!=typeof t)return null;var r=t(e);return r&&(r.length||Object.keys(r).length)?r:null}catch(e){return null}},r.exports},{})}}}),

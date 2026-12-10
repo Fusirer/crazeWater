@@ -1,0 +1,81 @@
+System.register("chunks:///_virtual/SeaDefines.ts", ["cc"], (function(e) {
+  var t, i, a;
+  return {
+    setters: [function(e) {
+      t = e.cclegacy, i = e.v3, a = e.Vec3
+    }],
+    execute: function() {
+      t._RF.push({}, "ba2f7hzAj5CoqsPapQkj7Dg", "SeaDefines", void 0);
+      e("MapGrid", function() {
+        function e(e, t) {
+          this.row = 0, this.col = 0, this.x = 0, this.y = 0;
+          var i = 0,
+            a = 0;
+          if ("number" == typeof e) i = e, a = null != t ? t : 0;
+          else if ("string" == typeof e) {
+            var o = e.split(",");
+            i = parseInt(o[0]), a = parseInt(o[1])
+          }
+          this.row = i, this.col = a, this.x = i, this.y = a
+        }
+        var t = e.prototype;
+        return t.toString = function() {
+          return this.row + "," + this.col
+        }, t.isEquals = function(e) {
+          return this.x == e.x && this.y == e.y
+        }, e
+      }()), e("SearchNode", (function(e, t) {
+        this.grid = void 0, this.num = void 0, this.grid = e, this.num = t
+      })), e("EOperateState", function(e) {
+        return e[e.None = 0] = "None", e[e.Building_Operate = 1] = "Building_Operate", e[e.Farm_Operate = 2] = "Farm_Operate", e
+      }({})), e("EObjectType", function(e) {
+        return e[e.Sea = 0] = "Sea", e[e.Road = 1] = "Road", e[e.Building = 2] = "Building", e[e.Worker = 3] = "Worker", e[e.Floating = 4] = "Floating", e[e.DeepSeaChest = 5] = "DeepSeaChest", e[e.SalvageBoat = 6] = "SalvageBoat", e[e.Survivor = 7] = "Survivor", e[e.Fish = 8] = "Fish", e[e.Animal = 9] = "Animal", e[e.GuideBoat = 10] = "GuideBoat", e[e.Diver = 11] = "Diver", e[e.HouseBox = 12] = "HouseBox", e[e.PickUpItem = 13] = "PickUpItem", e[e.CargoBoat = 14] = "CargoBoat", e[e.City = 15] = "City", e[e.PirateBoat = 16] = "PirateBoat", e[e.PlotPet = 17] = "PlotPet", e[e.PlotMuseum = 18] = "PlotMuseum", e[e.Evil = 19] = "Evil", e
+      }({}));
+      var o = e("EMapLayer", function(e) {
+        return e[e.sea = 0] = "sea", e[e.Fish = 1] = "Fish", e[e.draw = 2] = "draw", e[e.Wave = 3] = "Wave", e[e.Road = 4] = "Road", e[e.Object = 5] = "Object", e[e.Floating = 6] = "Floating", e[e.Plant = 7] = "Plant", e
+      }({}));
+      e("EWorkerStatus", function(e) {
+        return e[e.None = 0] = "None", e[e.GuideIdle = 1] = "GuideIdle", e[e.GuideLeaderIdle = 2] = "GuideLeaderIdle", e[e.GuideMove = 3] = "GuideMove", e[e.GuideSwim = 4] = "GuideSwim", e[e.Idle = 5] = "Idle", e[e.Bubble = 6] = "Bubble", e[e.Move = 7] = "Move", e[e.Build = 8] = "Build", e[e.Search = 9] = "Search", e[e.QuickBackHome = 10] = "QuickBackHome", e[e.CitizenOrder = 11] = "CitizenOrder", e[e.ChoiceEvent = 12] = "ChoiceEvent", e
+      }({})), e("EGameStage", function(e) {
+        return e[e.Opening = 0] = "Opening", e
+      }({})), e("ESeaMapLayer", function(e) {
+        return e[e.BackgroundLayer = 0] = "BackgroundLayer", e[e.FishLayer = 1] = "FishLayer", e[e.DrawLayer = 2] = "DrawLayer", e[e.WaveLayer = 3] = "WaveLayer", e[e.FloatingLayer = 4] = "FloatingLayer", e[e.RoadLayer = 5] = "RoadLayer", e[e.GuideBoat = 6] = "GuideBoat", e[e.PetLayer = 7] = "PetLayer", e[e.BaseLayer = 8] = "BaseLayer", e[e.ObjectLayer = 9] = "ObjectLayer", e[e.FishingLayer = 10] = "FishingLayer", e[e.FarmLayer = 11] = "FarmLayer", e[e.WorkerLayer = 12] = "WorkerLayer", e[e.TopObjectLayer = 13] = "TopObjectLayer", e[e.EffectLayer = 14] = "EffectLayer", e[e.WeatherLayer = 15] = "WeatherLayer", e[e.TradeShipLayer = 16] = "TradeShipLayer", e[e.LayerCount = 17] = "LayerCount", e
+      }({})), e("ObjectNodeType", function() {
+        function e(e, t, a, r) {
+          void 0 === r && (r = null), this.objRoot = null, this.objNode = null, this.offsetPos = i(0), this.angle = null, this.mapLayer = o.sea, this._resPath = "", this.objRoot = e, this.objNode = r, this.mapLayer = t, a && a.addChild(this.objRoot)
+        }
+        var t = e.prototype;
+        return t.init = function(e, t, i) {
+          this._resPath = e, this.offsetPos = t, this.angle = i
+        }, t.setPosition = function(e) {
+          var t = i(0);
+          a.add(t, e, this.offsetPos), this.objRoot.setPosition(t)
+        }, t.addPosition = function(e) {
+          this.objRoot.setPosition(this.objRoot.position.x + e.x + this.offsetPos.x, this.objRoot.position.y + e.y + this.offsetPos.y)
+        }, t.getResPath = function() {
+          return this._resPath
+        }, t.loadedObject = function(e) {
+          this.objNode = e, this.angle && (this.objNode.angle = this.angle), this.objRoot.addChild(this.objNode)
+        }, t.hide = function() {
+          this.objRoot.active = !1
+        }, t.spawn = function() {
+          this.objRoot.active = !0
+        }, t.despawn = function() {
+          this.objRoot.active = !1
+        }, t.clear = function() {
+          this.objRoot.destroy()
+        }, e
+      }()), e("BaseStackingResData", (function(e) {
+        this.id = "", this.maxBulkNum = 0, this.bulkNum = 0, this.leftNum = 0, this.id = e
+      })), e("EDiveMapLayer", function(e) {
+        return e[e.BackgroundLayer = 0] = "BackgroundLayer", e[e.Fish1Layer = 1] = "Fish1Layer", e[e.BuildingLayer = 2] = "BuildingLayer", e[e.HouseLayer = 3] = "HouseLayer", e[e.BoxLayer = 4] = "BoxLayer", e[e.DrawLayer = 5] = "DrawLayer", e[e.CharacterLayer = 6] = "CharacterLayer", e[e.ObjectLayer = 7] = "ObjectLayer", e[e.Fish2Layer = 8] = "Fish2Layer", e[e.LayerCount = 9] = "LayerCount", e
+      }({})), e("EBuildingWorkerState", function(e) {
+        return e[e.None = 0] = "None", e[e.Rest = 1] = "Rest", e[e.Work = 2] = "Work", e
+      }({})), e("EDiveMapType", function(e) {
+        return e[e.Default = 0] = "Default", e[e.Antique = 1] = "Antique", e
+      }({}));
+      t._RF.pop()
+    }
+  }
+}));
+

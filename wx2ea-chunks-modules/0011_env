@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/env",[],function(e){return{execute:function(){e("ALIPAY",!1),e("TAOBAO_MINIGAME",!1),e("BYTEDANCE",!1)}}}),

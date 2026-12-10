@@ -1,0 +1,15 @@
+var e, r;
+System.register("chunks:///_virtual/roleshow_DiFa_36001", [], function() {
+  return {
+    execute: function() {}
+  }
+}), e = "virtual:///prerequisite-imports/roleshow_DiFa_36001", r = "chunks:///_virtual/roleshow_DiFa_36001", System.register(e, [r], function(e, r) {
+  return {
+    setters: [function(r) {
+      var t = {};
+      for (var i in r) "default" !== i && "__esModule" !== i && (t[i] = r[i]);
+      e(t)
+    }],
+    execute: function() {}
+  }
+});

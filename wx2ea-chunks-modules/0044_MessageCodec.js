@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/MessageCodec.js",["./proto-bundle.js"],function(e){var t;return{setters:[function(e){t=e.protocol}],execute:function(){e({decode:function(e,r){var n=t[e];if(!n)throw Error("Unknown message type: "+e);return n.decode(r)},encode:function(e,r){var n=e.name,o=t[n];if(!o)throw Error("Unknown message type: "+n);return o.encode(e.body,r)}})}}}),

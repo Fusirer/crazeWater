@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/constants.js",[],function(e){return{execute:function(){e("SEND_WAIT_TIMEOUT_MS",15e3),e("LOGIN_TIMEOUT_MS",15e3),e("TRS_PING_TIMEOUT_MS",1e3),e("TRS_TICK_INTERVAL_MS",1e3),e("TRS_MAX_ACCEPTABLE_HEARTBEAT_STOP_MS",6048e5)}}}),

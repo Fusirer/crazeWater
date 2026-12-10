@@ -1,0 +1,247 @@
+System.register("chunks:///_virtual/UIBase.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./fairygui.min.mjs", "./UIManager.ts", "./BSEntry.ts", "./GlobalDefine.ts"], (function(e) {
+  var t, i, n, s, o, l, a, h, r, c, d, u, p, _, f, v, m, g, y;
+  return {
+    setters: [function(e) {
+      t = e.inheritsLoose, i = e.createForOfIteratorHelperLoose
+    }, function(e) {
+      n = e.cclegacy, s = e.Vec2, o = e.bezier, l = e.v3, a = e.UITransform
+    }, function(e) {
+      h = e.GComponent, r = e.GTween, c = e.UIPackage, d = e.UIObjectFactory, u = e.EaseType, p = e.GRoot, _ = e.ScrollPane
+    }, function(e) {
+      f = e.UIManager
+    }, function(e) {
+      v = e.BSEntry
+    }, function(e) {
+      m = e.GUIDE_EVENT_ENUM, g = e.GUIDE_EVENT, y = e.EUIAlignType
+    }],
+    execute: function() {
+      n._RF.push({}, "3122dFvBAFBTLerbbcVVHMz", "UIBase", void 0);
+      var I = function() {
+        this.event = void 0, this.listener = void 0, this.thisObject = void 0, this.evtReceive = void 0
+      };
+      e("UIBase", function(e) {
+        function n() {
+          for (var t, i = arguments.length, n = new Array(i), s = 0; s < i; s++) n[s] = arguments[s];
+          return (t = e.call.apply(e, [this].concat(n)) || this).funcOpenTypes = void 0, t.winType = void 0, t.uiPkgPath = void 0, t.uiName = void 0, t.uiLayer = void 0, t.openType = void 0, t.animComplete = !1, t.dependUIPkg = void 0, t.loadedAssets = void 0, t.isHide = !1, t.isCleared = !1, t.cacheEndTime = 0, t.isClosing = !1, t.isPlayCommonOpenAnim = !1, t.isFullScreen = !1, t.isShortCache = !1, t.isNeedCache = !1, t._args = [], t._openTrans = void 0, t._closeTrans = void 0, t._maskPanel = void 0, t._uiEvents = new Map, t._timeIdList = [], t._tweenMap = new Map, t._toFlyItemsMap = new Map, t._curUniqueId = 0, t._btn_panelClose = null, t._oldX = 0, t._oldY = 0, t._openTween = null, t._openAnimPosX = 0, t._openAnimPosY = 0, t
+        }
+        t(n, e);
+        var C = n.prototype;
+        return C.onConstruct = function() {
+          e.prototype.onConstruct.call(this), this._initCom(), this.init()
+        }, C._initCom = function() {
+          this._findCloseBtn(), this._openTrans = this.getTransition("t_open"), this._closeTrans = this.getTransition("t_close")
+        }, C._findCloseBtn = function() {
+          for (var e = 0, t = ["mc_panel", "mc_bottom"]; e < t.length; e++) {
+            var i = t[e],
+              n = this.getChild(i);
+            if (n && n instanceof h) {
+              this._btn_panelClose = n.getChild("btn_close");
+              break
+            }
+          }
+          this._btn_panelClose || (this._btn_panelClose = this.getChild("btn_close"))
+        }, C.init = function() {}, C.unInit = function() {}, C.open = function(e) {}, C.reopen = function(e) {
+          void 0 === e && (e = !1), this.animComplete = !1, this.isPlayCommonOpenAnim ? this.playCommonOpenAnim() : this.animComplete = !0, this.open(e), this.sendGuideOpenEvent()
+        }, C.show = function() {
+          this.bind(), this._btn_panelClose && this._btn_panelClose.onClick(this._onBtnPanelClose, this), this._openAnimPosX = this.node.position.x, this._openAnimPosY = this.node.position.y, this.animComplete = !1, this.isPlayCommonOpenAnim ? this.playCommonOpenAnim() : this.animComplete = !0, this.open(), this.sendGuideOpenEvent()
+        }, C.sendGuideOpenEvent = function() {
+          this.animComplete && f.instance.checkFilterUI(this, !0) && v.event.dispatchEvent(m[g.WndOpenAniFinish], this.name, this.getArgs())
+        }, C.refreshUIData = function() {}, C.playCommonOpenAnim = function() {
+          var e = this;
+          this.isFullScreen || (this.setPivot(.5, .5, !0), this.node.setPosition(this._openAnimPosX, this._openAnimPosY)), this.setScale(.5, .5), this._openTween = r.to(.6, 1.08, .2).onUpdate((function(t) {
+            e.setScale(t.deltaValue.x, t.deltaValue.x)
+          })).onComplete((function() {
+            e._openTween = r.to(1.08, 1, .2).onUpdate((function(t) {
+              e.setScale(t.deltaValue.x, t.deltaValue.x)
+            })).onComplete((function() {
+              e._openTween = null, e.animComplete = !0, e.sendGuideOpenEvent()
+            }))
+          }))
+        }, C.bind = function() {}, C.unBind = function() {
+          this._maskPanel && this._maskPanel.offClick(this._closeSelf, this)
+        }, C.setUIMask = function(e) {
+          this._maskPanel = e, this._maskPanel && this._maskPanel.onClick(this._closeSelf, this)
+        }, C._onBtnPanelClose = function() {
+          this._closeSelf()
+        }, C._closeSelf = function() {
+          this.isPlayCommonOpenAnim ? this.animComplete && this.closeUI() : this.closeUI()
+        }, C.closeUI = function(e) {
+          var t = this;
+          this._playCloseTrans((function() {
+            t.isClosing = !1, f.instance.closeView(t), null == e || e()
+          }))
+        }, C.hideUI = function(e) {
+          f.instance.hideView(this), this.onHide(), null == e || e()
+        }, C.onHide = function(e) {
+          void 0 === e && (e = !1), this.isHide = !0, this.isCleared = e, e && (this._clearTime(), this.uiHide())
+        }, C.uiHide = function() {
+          this.unInit()
+        }, C._playCloseTrans = function(e) {
+          this.isDisposed ? null == e || e() : this._closeTrans ? (this.isClosing = !0, this._closeTrans.playing ? console.warn("重复调用：确认是否正常") : (this._closeTrans.stop(), this._closeTrans.play((function() {
+            null == e || e()
+          }), 1, 0))) : null == e || e()
+        }, C.callCloseTransImmediately = function() {
+          this._closeTrans && this._closeTrans.playing && this._closeTrans.stop(!0, !0)
+        }, C.loadUIPackage = function(e, t) {}, C.setArgs = function(e) {
+          this._args = e
+        }, C.getArgs = function() {
+          return this._args
+        }, C.isCanOperate = function() {
+          return !this.isCleared && !this.isClosing
+        }, C.setUIPosition = function(e, t, i) {
+          void 0 === i && (i = y.Top_Left);
+          var n = this.parent.globalToLocal(e, t);
+          switch (i) {
+            case y.Top_Left:
+              n.x += this.width / 2, n.y += this.height / 2;
+              break;
+            case y.Bottom_Left:
+              n.x += this.width / 2, n.y -= this.height / 2;
+              break;
+            case y.Top_Right:
+              n.x -= this.width / 2, n.y += this.height / 2;
+              break;
+            case y.Bottom_Right:
+              n.x -= this.width / 2, n.y -= this.height / 2;
+              break;
+            case y.Top_Center:
+              n.x = f.instance.adaptWidth / 2, n.y += this.height / 2;
+              break;
+            case y.Bottom_Center:
+              n.x = f.instance.adaptWidth / 2, n.y -= this.height / 2
+          }
+          this.setPosition(n.x, n.y), this._maskPanel && (this._maskPanel.x = -n.x, this._maskPanel.y = -n.y)
+        }, C.setExtension = function(e, t, i) {
+          var n = c.getItemURL(e, t);
+          d.setExtension(n, i)
+        }, C.addDelayTime = function(e, t) {
+          var i = v.timer.register(e, t, !0);
+          return this._timeIdList.push(i), i
+        }, C.removeDelayTime = function(e) {
+          var t = this._timeIdList.indexOf(e); - 1 != t && (this._timeIdList.splice(t, 1), v.timer.unRegister(e))
+        }, C.generateUniqueId = function() {
+          return this._curUniqueId++
+        }, C.flyItem = function(e, t, i, n, s, o) {
+          void 0 === o && (o = !1), e.setPosition(i.x, i.y), this.flyItemTo(e, t, n, s, o)
+        }, C.flyItemTo = function(e, t, i, n, l, a) {
+          var h = this;
+          void 0 === l && (l = !1), null != a && -1 != a || (a = this.generateUniqueId(), l && this._toFlyItemsMap.set(a, e));
+          var c = new s(e.x, e.y),
+            d = new s((c.x + i.x) / 2, (c.y + i.y) / 2 + 200),
+            p = this.generateUniqueId(),
+            _ = r.to(0, 1, t).onUpdate((function(t) {
+              e.x = o(c.x, c.x, d.x, i.x, t.normalizedTime), e.y = o(c.y, c.y, d.y, i.y, t.normalizedTime), e.scaleX = 1 - t.normalizedTime / 3, e.scaleY = 1 - t.normalizedTime / 3
+            })).onComplete((function() {})).setEase(u.CubicIn);
+          this._tweenMap.set(p, _), this.addDelayTime(1e3 * t, (function() {
+            h._tweenMap.has(p) && (h._tweenMap.get(p).kill(), h._tweenMap.delete(p));
+            l && (e.dispose(), h._toFlyItemsMap.delete(a)), null == n || n()
+          }))
+        }, C.flyItems = function(e, t, i, n, s, o, l) {
+          void 0 === l && (l = !1);
+          for (var a = 0; a < e.length; ++a) {
+            e[a].setPosition(n.x, n.y)
+          }
+          this.flyItemsTo(e, t, i, s, o, l)
+        }, C.flyItemsTo = function(e, t, i, n, s, o, l) {
+          var a = this;
+          if (void 0 === o && (o = !1), this.isHide)
+            for (var h = 0; h < e.length; ++h) e[h].dispose();
+          else
+            for (var r = function() {
+                var h = e[c],
+                  r = 0;
+                r = l && l.length > c ? l[c] : a.generateUniqueId(), o && a._toFlyItemsMap.set(r, h);
+                var d = 0 == c ? s : null;
+                a.addDelayTime(1e3 * i * c, (function() {
+                  a.flyItemTo(h, t, n, d, o, r)
+                }))
+              }, c = 0; c < e.length; ++c) r()
+        }, C.addFlyItemChild = function(e, t) {
+          this._toFlyItemsMap.set(e, t), this.addChild(t)
+        }, C.clearFlyItemChild = function(e) {
+          for (var t = 0; t < e.length; ++t) {
+            var i = this._toFlyItemsMap.get(e[t]);
+            this._toFlyItemsMap.delete(e[t]), i && !i.isDisposed && i.dispose()
+          }
+        }, C.putTween = function(e, t) {
+          this._tweenMap.set(e, t)
+        }, C.deleteTween = function(e) {
+          this._tweenMap.delete(e)
+        }, C.addUIEvent = function(e, t, i) {
+          var n, s = this;
+          if (void 0 === i && (i = null), this._uiEvents.has(e)) {
+            n = this._uiEvents.get(e);
+            for (var o = 0; o < n.length; ++o)
+              if (n[o].listener == t && n[o].thisObject == i) return void console.log("重复添加事件:" + e + "！！！")
+          } else n = [], this._uiEvents.set(e, n);
+          var l = new I;
+          l.event = e, l.listener = t, l.thisObject = i, l.evtReceive = function() {
+            var e;
+            if (!s.isDisposed && !s.isCleared) {
+              for (var t = arguments.length, n = new Array(t), o = 0; o < t; o++) n[o] = arguments[o];
+              (e = l.listener).call.apply(e, [i].concat(n))
+            }
+          }, n.push(l), v.event.addEvent(e, l.evtReceive, this)
+        }, C.removeUIEvent = function(e, t, i) {
+          var n = this;
+          if (void 0 === i && (i = null), null == e) this._uiEvents.forEach((function(e, t) {
+            for (var i = 0; i < e.length; ++i) v.event.removeEvent(t, e[i].evtReceive, n)
+          })), this._uiEvents.clear();
+          else if (null == t) {
+            var s = this._uiEvents.get(e);
+            if (s) {
+              this._uiEvents.delete(e);
+              for (var o = 0; o < s.length; ++o) v.event.removeEvent(e, s[o].evtReceive, this)
+            }
+          } else if (this._uiEvents.has(e))
+            for (var l = this._uiEvents.get(e), a = 0; a < l.length; ++a)
+              if (l[a].listener == t && l[a].thisObject == i) {
+                v.event.removeEvent(e, l[a].evtReceive, this), l.splice(a, 1);
+                break
+              }
+        }, C._clearTime = function() {
+          for (var e = 0; e < this._timeIdList.length; ++e) v.timer.unRegister(this._timeIdList[e]);
+          for (var t, n = i(this._tweenMap.values()); !(t = n()).done;) {
+            t.value.kill()
+          }
+          for (var s, o = i(this._toFlyItemsMap.values()); !(s = o()).done;) {
+            s.value.dispose()
+          }
+          this._tweenMap.clear(), this._toFlyItemsMap.clear(), this._openTween && (this._openTween.kill(), this._openTween = null)
+        }, C.setUIVisible = function(e) {
+          var t = e ? 1 : 0;
+          t != this.alpha && (e ? this.node.setPosition(this._oldX, this._oldY) : (this._oldX = this.node.getPosition().x, this._oldY = this.node.getPosition().y, this.node.setPosition(99999, 99999))), this.alpha = t, this.touchable = e
+        }, C.isUIVisible = function() {
+          return 1 == this.alpha
+        }, C.globalToLocal = function(t, i, n) {
+          if (this.isFullScreen) return e.prototype.globalToLocal.call(this, t, i, n);
+          t = t || 0, i = i || 0;
+          var o = l(0);
+          o.x = t, o.y = p.inst.height - i;
+          var h = this._container.getComponent(a);
+          return h.convertToNodeSpaceAR(o, o), this._pivotAsAnchor || (o.x += h.anchorX * this._width, o.y -= (1 - h.anchorY) * this._height), (n = n || new s).x = o.x, n.y = -o.y, n
+        }, C.dispose = function() {
+          var t = this;
+          if (this.unBind(), this._btn_panelClose && this._btn_panelClose.offClick(this._onBtnPanelClose, this), this.unInit(), this._clearTime(), this.isClosing = !1, this._closeTrans && (this._closeTrans.dispose(), this._closeTrans = null), this._uiEvents.forEach((function(e, i) {
+              for (var n = 0; n < e.length; ++n) v.event.removeEvent(i, e[n].evtReceive, t)
+            })), this._uiEvents.clear(), !this.isShortCache) {
+            if (this.uiPkgPath && (v.res.unloadUI(this.uiPkgPath), this.loadedAssets.delete(this.uiPkgPath)), this.dependUIPkg) {
+              for (var n = 0; n < this.dependUIPkg.length; ++n) v.res.unloadUI(this.dependUIPkg[n]), this.loadedAssets.delete(this.dependUIPkg[n]);
+              this.dependUIPkg = null
+            }
+            if (this.loadedAssets) {
+              for (var s, o = i(this.loadedAssets.values()); !(s = o()).done;) {
+                s.value.decRef()
+              }
+              this.loadedAssets.clear()
+            }
+          }
+          var l = _.draggingPane;
+          l && (l.owner === this || l.owner.node.isChildOf(this.node)) && l.cancelDragging(), e.prototype.dispose.call(this)
+        }, n
+      }(h));
+      n._RF.pop()
+    }
+  }
+}));
+

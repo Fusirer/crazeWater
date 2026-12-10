@@ -1,0 +1,114 @@
+System.register("chunks:///_virtual/HeroSpine.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./BSEntry.ts", "./fairygui.min.mjs", "./HeroUtil.ts", "./ColorUtil.ts", "./GameUtils.ts"], (function(i) {
+  var e, t, n, l, o, s, a, c, _, d, h;
+  return {
+    setters: [function(i) {
+      e = i.inheritsLoose
+    }, function(i) {
+      t = i.cclegacy, n = i.Prefab, l = i.sp, o = i.UITransform
+    }, function(i) {
+      s = i.BSEntry
+    }, function(i) {
+      a = i.GComponent, c = i.UIPackage
+    }, function(i) {
+      _ = i.HeroUtil
+    }, function(i) {
+      d = i.ColorUtil
+    }, function(i) {
+      h = i.GameUtils
+    }],
+    execute: function() {
+      t._RF.push({}, "c8ecbJgqXlH8oRgaZWS5jsP", "HeroSpine", void 0);
+      var r = i("ESpineAnimType", function(i) {
+        return i[i.Idle = 0] = "Idle", i[i.Move = 1] = "Move", i[i.Win = 2] = "Win", i[i.Dead = 3] = "Dead", i[i.Attack = 4] = "Attack", i[i.Cheer = 5] = "Cheer", i[i.LvBuDash = 6] = "LvBuDash", i[i.PlayerGunIdle = 7] = "PlayerGunIdle", i
+      }({}));
+      i("HeroSpine", function(i) {
+        function t() {
+          for (var e, t = arguments.length, n = new Array(t), l = 0; l < t; l++) n[l] = arguments[l];
+          return (e = i.call.apply(i, [this].concat(n)) || this)._mc_spine = void 0, e._mc_click = void 0, e._spineNode = null, e._heroId = "", e._heroScale = 1, e._unitViewCfg = null, e._modelSp = null, e._curAnimType = r.Idle, e._isLoop = !0, e._animTime = 0, e._delayTimeId = null, e._clickFunc = null, e._color = "", e._finishCallback = null, e._loadCallback = null, e._isBattleRole = !1, e._skinId = -1, e._loadToken = 0, e._keepEndFrame = !1, e
+        }
+        e(t, i);
+        var a = t.prototype;
+        return a.onConstruct = function() {
+          i.prototype.onConstruct.call(this), this._mc_spine = this.getChild("mc_spine"), this._mc_click = this.getChild("mc_click")
+        }, t.create = function(i, e, t) {
+          void 0 === e && (e = 1), void 0 === t && (t = !1);
+          var n = c.createObject("Common", "HeroSpine"),
+            l = _.heroCfg(i);
+          return n.node.name = l.name, n.setData(i, e, null, t), n
+        }, a.setData = function(i, e, t, n, l) {
+          void 0 === e && (e = .5), void 0 === t && (t = null), void 0 === n && (n = !1), void 0 === l && (l = 0);
+          var o = this._heroId == i && this._skinId == l && this._isBattleRole == n;
+          this._heroId = i, this._heroScale = e, this._skinId = l, this.touchable = null != t, this.setScale(e, e), this.reset(o), this._heroId = i, this._clickFunc = t, t && this._mc_click.onClick(t), this._isBattleRole = n, this.loadHeroSpine(i, o)
+        }, a.loadHeroSpine = function(i, e) {
+          var t = this;
+          if (!e && (this._unitViewCfg = _.heroViewCfg(i), this._unitViewCfg)) {
+            var a = this._isBattleRole ? this._unitViewCfg.modelPath : this._unitViewCfg.showModelPath;
+            if (this._skinId) {
+              var c = a.indexOf("/"); - 1 != c && (a = a.substring(0, c) + "_" + this._skinId + a.substring(c)), h.isGlobalVersion() && h.isHaiWaiSensitiveSkin(this._skinId) && (a += "_hw")
+            } else h.isGlobalVersion() && h.isHaiWaiSensitiveHero(i) && (a += "_hw");
+            var r = ++this._loadToken,
+              u = this._skinId,
+              m = this._isBattleRole;
+            s.res.load(a, n, (function(e, n) {
+              var a, c;
+              if (!e && null != n && n.isValid && !t.isDisposed && t._heroId == i && t._skinId == u && t._isBattleRole == m && t._loadToken == r && null != (a = t._mc_spine) && null != (a = a.node) && a.isValid) {
+                var _ = s.res.instantiate(n);
+                if (_) {
+                  var h = null != (c = _.getComponent(l.Skeleton)) ? c : _.getComponentInChildren(l.Skeleton),
+                    p = _.getComponent(o);
+                  p && t._mc_click.setSize(p.contentSize.x, p.contentSize.y), t._spineNode = _, t._modelSp = h, t._mc_spine.node.addChild(_), t._modelSp && t._color && (t._modelSp.color = d.getColorByStr(t._color)), null == t._loadCallback || t._loadCallback(), t._playLoadedAnimNextTick(r)
+                }
+              }
+            }))
+          }
+        }, a._playLoadedAnimNextTick = function(i) {
+          var e, t = this;
+          null != (e = this._modelSp) && e.isValid && this._modelSp.scheduleOnce((function() {
+            var e, n;
+            !t.isDisposed && t._loadToken == i && null != (e = t._modelSp) && e.isValid && null != (n = t._spineNode) && n.isValid && t.playAnim(t._curAnimType, t._isLoop, t._animTime, t._keepEndFrame, t._finishCallback)
+          }), 0)
+        }, a.playAnim = function(i, e, t, n, l) {
+          var o = this;
+          if (void 0 === e && (e = !0), void 0 === t && (t = 0), void 0 === n && (n = !1), this._curAnimType = i, this._keepEndFrame = n, this._keepEndFrame && (e = !1), this._isLoop = e, this._animTime = t, this._finishCallback = l, this._unitViewCfg && this._modelSp) {
+            this._modelSp.paused = !1, this._modelSp.clearTracks();
+            var s = null;
+            switch (i) {
+              case r.Idle:
+                s = this._modelSp.setAnimation(0, this._unitViewCfg.defaultAnim, e);
+                break;
+              case r.Win:
+                s = this._modelSp.setAnimation(0, this._unitViewCfg.winAnim, e);
+                break;
+              case r.Move:
+                s = this._modelSp.setAnimation(0, this._unitViewCfg.moveAnim, e);
+                break;
+              case r.Attack:
+                s = this._modelSp.setAnimation(0, this._unitViewCfg.attackAnim, e);
+                break;
+              case r.Dead:
+                s = this._modelSp.setAnimation(0, this._unitViewCfg.deathAnim, e)
+            }
+            s && (n ? s.trackTime = s.animationEnd : e || 0 != t || (t = 1e3 * s.animationEnd)), this._delayTimeId && (clearTimeout(this._delayTimeId), this._delayTimeId = null), t && (this._delayTimeId = setTimeout((function() {
+              null == o._finishCallback || o._finishCallback(), o.playAnim(r.Idle)
+            }), t))
+          }
+        }, a.keepEndFrameAnim = function(i) {
+          this.playAnim(i, !1, 0, !0)
+        }, a.setClickSize = function(i, e) {
+          this._mc_click.setSize(i, e)
+        }, a.getHeroHeight = function() {
+          return this._mc_click.height
+        }, a.onLoadFinish = function(i) {
+          this._loadCallback = i
+        }, a.setColor = function(i) {
+          this._color = i, this._modelSp && (this._modelSp.color = d.getColorByStr(i))
+        }, a.reset = function(i) {
+          void 0 === i && (i = !1), i || ++this._loadToken, this._delayTimeId && (clearTimeout(this._delayTimeId), this._delayTimeId = null), this._curAnimType = r.Idle, this._isLoop = !0, this._animTime = 0, this._clickFunc && (this._mc_click.offClick(this._clickFunc), this._clickFunc = null), this._spineNode && !i && (this._heroId = "", this._spineNode.destroy(), this._spineNode = null, this._mc_spine.node.destroyAllChildren(), this._modelSp = null)
+        }, a.dispose = function() {
+          ++this._loadToken, this._delayTimeId && (clearTimeout(this._delayTimeId), this._delayTimeId = null), this._spineNode = null, this._clickFunc && this._mc_click.offClick(this._clickFunc), i.prototype.dispose.call(this)
+        }, t
+      }(a)).URL = "ui://7b35uasqodtq7g", t._RF.pop()
+    }
+  }
+}));
+

@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/jsbi-cjs.mjs_cjs=&original=.js",["./jsbi-cjs.js","./cjs-loader.mjs"],function(e,t){var r,n;return{setters:[function(t){r=t.__cjsMetaURL;var n={};n.__cjsMetaURL=t.__cjsMetaURL,n.default=t.default,e(n)},function(e){n=e.default}],execute:function(){r||n.throwInvalidWrapper("./jsbi-cjs.js",t.meta.url),n.require(r)}}}),

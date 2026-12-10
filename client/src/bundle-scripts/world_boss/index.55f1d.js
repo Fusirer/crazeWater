@@ -1,0 +1,15 @@
+var e, r;
+System.register("chunks:///_virtual/world_boss", [], function() {
+  return {
+    execute: function() {}
+  }
+}), e = "virtual:///prerequisite-imports/world_boss", r = "chunks:///_virtual/world_boss", System.register(e, [r], function(e, r) {
+  return {
+    setters: [function(r) {
+      var t = {};
+      for (var s in r) "default" !== s && "__esModule" !== s && (t[s] = r[s]);
+      e(t)
+    }],
+    execute: function() {}
+  }
+});

@@ -1,0 +1,102 @@
+
+== EquipsResponse
+
+== BadgesResponse
+
+== AllAntiqueResponse
+    1  antiques[]  DisplayAntique
+    2  suits[]  DisplayAntiqueSuit
+    3  masterLv  int32
+
+== CargoShipsResponse
+
+== AppointInfoResponse
+    1  heroes[]  AppointedHero
+    2  priorPosIds[]  uint32
+
+== AllGuildAbstractionResponse
+
+== MyFleetsResponse
+
+== PirateKillRecordResponse
+
+== MyResFieldsResponse
+
+== GuildTechInfoResponse
+
+== GuildOrderResponse
+
+== MyFormationPresetResponse
+
+== SeasonTaskStageResponse
+
+== WorldBossInfoResponse
+
+== LimitedBossOpenResponse
+    1  activityStartTs  int32
+    2  activityEndTs  int32
+    3  rewardInfo  LimitedBossRewardInfo
+    4  bossInfo  LimitedBossInfo
+    5  scheduleId  int32
+
+== AllPetResponse
+
+== SeasonRankInfoResponse
+    1  startTime  int32
+    2  midEndTime  int32
+    3  endTime  int32
+    4  seasonTaskStage  int32
+    5  midAutoGrantTime  int32
+    6  autoGrantTime  int32
+
+== WeekInfoResponse
+
+== WeekOrderInfoResponse
+    1  gotRwdId[]  uint32
+    2  order[]  DisplayAsset
+    3  isGotFinal  bool
+
+== CounterInfoResponse
+
+== RadarInfoResponse
+
+== EnvSkinListResponse
+
+== ChannelRewardInfoResponse
+    1  rewardInfo[]  ChannelRewardInfo
+    2  wxForumCheckTimes  int32
+
+== LimitTicketResponse
+
+== SeasonCardResponse
+    1  isPaid  bool
+    2  gotDaily  bool
+    3  customId[]  uint32
+
+== AllPirateResponse
+    1  pirates[]  Pirate
+    2  sweepTimes  int32
+
+== PlayerFrameResponse
+
+== ChurnInfoResponse
+    1  type  int32
+    2  startTime  int32
+    3  endTime  int32
+    4  taskSeason  int32
+    5  task[]  DispCommonTask
+    6  gotTaskId[]  uint32
+    7  paidMoney  int32
+    8  gotPaidGift[]  uint32
+    9  paidPack[]  LimitPaidPack
+
+== UltraOpenResponse
+    1  raidId  int32
+    2  startTime  int32
+    3  endTime  int32
+
+== SuppliesResponse
+
+== AchievementInfoResponse
+
+== MonthCardResponse

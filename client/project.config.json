@@ -1,0 +1,53 @@
+{
+  "description": "反编译的微信小游戏 wx2ea52a972ea18e5e",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "enhance": false,
+    "postcss": false,
+    "minified": false,
+    "minifyWXML": false,
+    "minifyWXSS": false,
+    "ignoreDevUnusedFiles": false,
+    "ignoreUploadUnusedFiles": false,
+    "compileHotReLoad": false,
+    "uploadWithSourceMap": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": false,
+    "useIsolateContext": false,
+    "useCompilerModule": false,
+    "userConfirmedUseCompilerModuleSwitch": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "game",
+  "libVersion": "3.18.2",
+  "appid": "wxb9e329d8ed2e9e8c",
+  "projectname": "wx2ea52a972ea18e5e",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "condition": {
+    "game": {
+      "list": [
+        {
+          "pathName": "game.js",
+          "name": "game",
+          "query": ""
+        }
+      ]
+    }
+  },
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

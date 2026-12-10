@@ -1,0 +1,46 @@
+System.register("chunks:///_virtual/FormationModel.ts", ["./rollupPluginModLoBabelHelpers.js", "cc", "./ModelBase.ts", "./FormationUtil.ts", "./BSEntry.ts"], (function(t) {
+  var e, n, o, i, r, s;
+  return {
+    setters: [function(t) {
+      e = t.inheritsLoose, n = t.createForOfIteratorHelperLoose
+    }, function(t) {
+      o = t.cclegacy
+    }, function(t) {
+      i = t.ModelBase
+    }, function(t) {
+      r = t.FormationUtil
+    }, function(t) {
+      s = t.BSEntry
+    }],
+    execute: function() {
+      o._RF.push({}, "c4e32mPdjhPRo7+XOdycu6c", "FormationModel", void 0);
+      t("FormationModule", function(t) {
+        function o() {
+          for (var e, n = arguments.length, o = new Array(n), i = 0; i < n; i++) o[i] = arguments[i];
+          return (e = t.call.apply(t, [this].concat(o)) || this).activePresets = new Set, e
+        }
+        e(o, t);
+        var i = o.prototype;
+        return i.init = function() {
+          this.reset()
+        }, i.reset = function() {
+          this.activePresets.clear()
+        }, i.initData = function(t) {
+          this.activePresets = new Set(t.ids), this.activePresets.add(1)
+        }, i.addPresetId = function(t) {
+          this.activePresets.add(t)
+        }, i.hasRedDot = function() {
+          return this.activePresetId() > 0
+        }, i.activePresetId = function() {
+          for (var t, e = r.unlockCfgs(), o = s.model.allItems, i = n(e); !(t = i()).done;) {
+            var c = t.value;
+            if (!this.activePresets.has(c.id) && o.getItemNum(c.unlockCost[0]) >= c.unlockCost[1]) return c.id
+          }
+          return 0
+        }, o
+      }(i));
+      o._RF.pop()
+    }
+  }
+}));
+

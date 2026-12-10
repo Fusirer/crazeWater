@@ -1,0 +1,1 @@
+System.register("chunks:///_virtual/rpc.js",["./cjs-loader.mjs","./service2.js"],function(e,t){var r,n;return{setters:[function(e){r=e.default},function(e){n=e.__cjsMetaURL}],execute:function(){var o=e("__cjsMetaURL",t.meta.url);r.define(o,function(e,t,r,n,o){e.Service=t("./rpc/service"),r.exports},function(){return{"./rpc/service":n}})}}}),

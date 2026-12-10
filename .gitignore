@@ -12,23 +12,12 @@ selftest-server.log
 # Dependencies
 node_modules/
 
-# Screenshots / binary dumps used while debugging
-*.png
-*.jpg
-*.bmp
+# WeChat DevTools simulator cache lives outside the project; never commit it.
+**/gamecaches/
+**/WeappSimulator/
+**/WeappFileSystem/
 
-# Extracted game sources and scratch files (not ours to publish)
-sedefs.txt
-hri.txt
-fm.txt
-bfv.txt
-sbw.txt
-itemvo.txt
-uibase.txt
-herospine.txt
-modules.txt
-sys-fields.txt
-probe*.cjs
-*.orig
-*.bak
-*/settings.*.json.cdn-orig
+# OS noise
+Thumbs.db
+.DS_Store
+desktop.ini

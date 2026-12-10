@@ -1,0 +1,62 @@
+function e() {
+  globalThis.__wxRequire = require, require("./web-adapter.68368.js"), globalThis.sdkLoadFunc = function(e) {
+    wx.loadSubpackage({
+      name: "minisdk",
+      success: function() {
+        try {
+          var a = require("subpackages/minisdk/wxMiniSuperSDK.js").default;
+          globalThis.wxEwSDK = a, e()
+        } catch (e) {}
+      },
+      fail: function(e) {
+        console.error("分包加载失败:", e)
+      }
+    })
+  }, require("src/polyfills.bundle.43263.js"), require("src/system.bundle.f45da.js");
+  var e = wx.getSystemInfoSync();
+  if (canvas) {
+    var a = canvas.width,
+      i = canvas.height;
+    e.screenWidth < e.screenHeight ? canvas.width > canvas.height && (a = canvas.height, i = canvas.width) : canvas.width < canvas.height && (a = canvas.height, i = canvas.width), canvas.width = a, canvas.height = i
+  }
+  canvas && window.devicePixelRatio >= 2 && (canvas.width *= e.devicePixelRatio, canvas.height *= e.devicePixelRatio);
+  var n = require("src/import-map.a176f.js").default;
+  System.warmup({
+    importMap: n,
+    importMapUrl: "src/import-map.a176f.js",
+    defaultHandler: function(e) {
+      require("." + e)
+    },
+    handlers: {
+      "plugin:": function(e) {
+        requirePlugin(e)
+      },
+      "project:": function(e) {
+        require(e)
+      }
+    }
+  }), System.import("./application.4fa05.js").then(function(e) {
+    return new e.Application
+  }).then(function(e) {
+    return System.import("cc").then(function(a) {
+      return require("./engine-adapter.c33bd.js"), e.init(a)
+    }).then(function() {
+      return e.start()
+    })
+  }).catch(function(e) {
+    console.error(e)
+  })
+}
+
+function a(e) {
+  wx.loadSubpackage({
+    name: "main_scripts",
+    success: e,
+    fail: function(a) {
+      console.error("主脚本分包加载失败:", a), e()
+    }
+  })
+}
+"android" === wx.getSystemInfoSync().platform.toLocaleLowerCase() ? GameGlobal.requestAnimationFrame(function() {
+  a(e)
+}) : a(e);
